@@ -1,0 +1,134 @@
+---
+title: Core Features
+description: Explore the essential tools and capabilities of Ibragim Maltsagov for managing and collaborating on documentation.
+---
+
+## Overview
+
+Ibragim Maltsagov provides powerful tools to streamline your documentation workflow. You organize content into folders, track changes with version control, collaborate seamlessly with teams, and find information quickly using advanced search features. These core capabilities help you maintain professional, up-to-date docs without complexity.
+
+<Columns cols={2}>
+  <Card title="Document Folders" icon="folder" href="#document-organization">
+    Structure your docs hierarchically for easy navigation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track edits and revert changes effortlessly.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share and review docs with your team.
+  </Card>
+  <Card title="Search Tools" icon="search" href="#search-tools">
+    Filter and discover content instantly.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+Create a clear structure for your documentation using folders. You nest folders to mirror your project's architecture, making content intuitive to find.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    Navigate to your workspace dashboard at `https://dashboard.example.com/docs`.
+
+    Click **New Folder** and enter a name like `api-reference`.
+  </Step>
+  <Step title="Add Documents" icon="file-text">
+    Drag files into the folder or use the upload button.
+
+    Organize subfolders for endpoints, such as `users` and `payments`.
+  </Step>
+  <Step title="Reorder" icon="move">
+    Drag folders to rearrange. Use the outline view for a tree structure.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Limit nesting to three levels to avoid deep hierarchies that slow navigation.
+</Callout>
+
+## Version Control for Docs
+
+Every edit creates a versioned snapshot. You review history, compare changes, and restore previous states.
+
+```javascript
+// Fetch version history via API
+const response = await fetch('https://api.example.com/docs/{docId}/versions', {
+  headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+});
+const versions = await response.json();
+console.log(versions); // Array of {id, createdAt, changes}
+```
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Revert to specific version
+await fetch(`https://api.example.com/docs/{docId}/revert/{versionId}`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' }
+});
+```
+```python
+import requests
+response = requests.post(
+    'https://api.example.com/docs/{docId}/revert/{versionId}',
+    headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+)
+```
+</CodeGroup>
+
+## Collaboration and Sharing Options
+
+Invite team members and control access levels. Share public links or embed docs externally.
+
+<Tabs>
+  <Tab title="Team Invite" icon="users">
+    Go to **Settings > Collaborators**.
+
+    Add emails and assign roles: `editor`, `viewer`, or `admin`.
+  </Tab>
+  <Tab title="Public Sharing" icon="share-2">
+    Toggle **Publish** on a folder.
+
+    Copy the shareable URL: `https://docs.example.com/project/folder`.
+  </Tab>
+  <Tab title="Review Workflow" icon="eye">
+    Enable comments and @mentions.
+
+    Resolve threads before merging changes.
+  </Tab>
+</Tabs>
+
+## Search and Filtering Tools
+
+Search across all docs with filters for folders, tags, and dates. Results update in real-time.
+
+| Filter Type | Description | Example |
+|-------------|-------------|---------|
+| Folder      | Limit to specific paths | `folder:api-reference` |
+| Tag         | Match labeled content | `tag:deprecated` |
+| Date Range  | Recent changes | `updated>2024-01-01` |
+| User        | Author-specific | `author:john@example.com` |
+
+<ParamField query="q" param-type="string" required="true">
+  Your search query, supports full-text and operators.
+</ParamField>
+
+<ParamField query="folderId" param-type="string" required="false">
+  Restrict results to a folder. Use `{folderId}` from the API.
+</ParamField>
+
+<Expandable title="Advanced Search Tips" default-open="false">
+  Combine filters like `q=api & folder:users & updated>2024-01-01`.
+
+  Use wildcards: `auth*` matches authentication-related docs.
+</Expandable>
+
+```mermaid
+graph TD
+    A[User Search] --> B[Index All Docs]
+    B --> C[Apply Filters]
+    C --> D[Display Results]
+    D --> E[Paginate & Refine]
+```
+
+These features empower you to scale documentation efficiently. Start by organizing your first folder today.

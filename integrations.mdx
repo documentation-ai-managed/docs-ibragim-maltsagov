@@ -1,0 +1,165 @@
+---
+title: Integrations and Extensions
+description: Connect Ibragim Maltsagov with third-party tools to enhance your documentation workflow and automate updates.
+---
+
+## Overview
+
+Ibragim Maltsagov supports seamless integrations with popular tools to streamline your documentation processes. Sync changes from GitHub repositories, build custom extensions via our API, receive real-time notifications through webhooks, and export content to various formats.
+
+<Columns cols={2}>
+  <Card title="GitHub Sync" icon="github" href="#github-integration">
+    Automatically update docs from your repo commits.
+  </Card>
+  <Card title="API Extensions" icon="code" href="#api-access">
+    Programmatically manage docs with REST endpoints.
+  </Card>
+  <Card title="Webhook Notifications" icon="bell" href="#webhook-setup">
+    Get alerts on doc updates and events.
+  </Card>
+  <Card title="Export Options" icon="download" href="#export-options">
+    Generate PDFs, Markdown, or HTML exports.
+  </Card>
+</Columns>
+
+## GitHub Integration
+
+Connect your GitHub repository to Ibragim Maltsagov to automatically publish documentation updates on commits or pull requests.
+
+<Steps>
+  <Step title="Create Integration" icon="settings">
+    Navigate to your workspace settings and select `Integrations > GitHub`.
+  </Step>
+  <Step title="Authorize GitHub" icon="key">
+    Click `Connect GitHub` and grant permissions to the selected repositories.
+  </Step>
+  <Step title="Configure Sync" icon="git-branch">
+    Choose branches to watch (e.g., `main`, `develop`) and mapping rules for docs paths.
+  </Step>
+  <Step title="Test Connection" icon="play">
+    Push a test commit and verify docs update automatically.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use branch protection rules in GitHub to trigger previews on pull requests.
+</Callout>
+
+## API Access
+
+Build custom extensions using our REST API at `https://api.example.com/v1`. Authenticate with an API key from your account settings.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+<ParamField path="workspaceId" param-type="string" required="true">
+  Your unique workspace identifier.
+</ParamField>
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/docs', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      title: 'New Doc',
+      content: '# Hello World'
+    })
+  });
+  const doc = await response.json();
+  console.log(doc.id);
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/docs \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "title": "New Doc",
+      "content": "# Hello World"
+    }'
+  ```
+</CodeGroup>
+
+## Webhook Setup
+
+Set up webhooks to receive notifications on events like doc updates or page views.
+
+<Steps>
+  <Step title="Generate Webhook URL" icon="link">
+    Go to `Settings > Webhooks > New Webhook` and copy the endpoint URL.
+  </Step>
+  <Step title="Configure Events" icon="zap">
+    Select events: `doc.updated`, `page.viewed`, `workspace.exported`.
+  </Step>
+  <Step title="Secure Endpoint" icon="shield">
+    Add HMAC signature verification using your webhook secret.
+  </Step>
+</Steps>
+
+```javascript
+// Example webhook handler
+app.post('/webhook', (req, res) => {
+  const signature = req.headers['x-signature'];
+  const payload = JSON.stringify(req.body);
+  // Verify HMAC with YOUR_WEBHOOK_SECRET
+  console.log('Event:', req.body.event, req.body.data);
+  res.status(200).send('OK');
+});
+```
+
+## Export Options
+
+Export your documentation to multiple formats for sharing or archiving.
+
+<Tabs>
+  <Tab title="PDF" icon="file-text">
+    Use the export API for high-quality PDFs.
+    
+    ```bash
+    curl -X POST https://api.example.com/v1/export/pdf \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"workspaceId": "ws_123"}' \
+      --output docs.pdf
+    ```
+  </Tab>
+  <Tab title="Markdown" icon="file">
+    Download raw Markdown files.
+    
+    ```javascript
+    const fs = require('fs');
+    const response = await fetch('https://api.example.com/v1/export/md?workspaceId=ws_123', {
+      headers: { 'Authorization': 'Bearer YOUR_API_KEY' }
+    });
+    fs.writeFileSync('docs.md', await response.text());
+    ```
+  </Tab>
+  <Tab title="HTML" icon="globe">
+    Generate static HTML sites.
+    
+    <Callout kind="info">
+      HTML exports include all styles and navigation.
+    </Callout>
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Integration Tips" default-open="false">
+  Combine GitHub Actions with our API for CI/CD pipelines.
+  
+  ```yaml
+  name: Deploy Docs
+  on: push
+  jobs:
+    deploy:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - run: |
+            curl -X POST https://api.example.com/v1/docs \
+              -H "Authorization: Bearer ${{ secrets.API_KEY }}" \
+              -d "{\"content\": \"$(cat README.md)\"}"
+  ```
+</Expandable>

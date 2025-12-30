@@ -1,0 +1,122 @@
+---
+title: Getting Started with Ibragim Maltsagov
+description: Set up your account and create your first documentation space in just a few minutes to begin organizing your projects.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: Git CLI installed for advanced file uploads
+
+</Callout>
+
+No prior experience required. The process takes under 5 minutes.
+
+## Sign Up and Log In
+
+Follow these steps to create your account and access the dashboard.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="globe">
+    Open your browser and navigate to `https://dashboard.example.com`.
+  </Step>
+  <Step title="Register Account" icon="user-plus">
+    Click **Sign Up**. Enter your email, create a strong password, and complete the CAPTCHA. Verify your email via the confirmation link sent to your inbox.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the dashboard, enter your credentials, and click **Log In**. You land on the main spaces overview.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-factor authentication in your account settings after login for added security.
+</Callout>
+
+## Create Your First Documentation Space
+
+Spaces organize your project docs. Create one now.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, click **New Space**. Name it "My Project Docs" and select a starter template like "Software Project".
+  </Step>
+  <Step title="Customize Settings" icon="settings">
+    Add a description: "Documentation for my React app". Set visibility to private or public as needed.
+  </Step>
+  <Step title="Save and Enter" icon="check">
+    Click **Create**. You enter the space editor automatically.
+  </Step>
+</Steps>
+
+## Upload Initial Project Files
+
+Add your project files via the web UI or CLI for automation.
+
+<Tabs>
+  <Tab title="Web UI" icon="upload">
+    In your space, click **Upload Files**.
+
+    Drag and drop your `README.md`, `package.json`, and docs folder. Supported formats include MDX, Markdown, images, and code files.
+
+    Click **Upload** to process. Files appear in the file tree instantly.
+  </Tab>
+  <Tab title="CLI (cURL)" icon="terminal">
+    Use the API to upload programmatically.
+
+    <CodeGroup tabs="Upload README,Upload Image">
+      ````bash
+      curl -X POST https://api.example.com/v1/spaces/YOUR_SPACE_ID/files \
+        -H "Authorization: Bearer YOUR_TOKEN" \
+        -F "file=@README.md" \
+        -F "path=docs/"
+      ````
+
+      ````bash
+      curl -X POST https://api.example.com/v1/spaces/YOUR_SPACE_ID/files \
+        -H "Authorization: Bearer YOUR_TOKEN" \
+        -F "file=@screenshot.png" \
+        -F "path=images/"
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+Replace `YOUR_SPACE_ID` and `YOUR_TOKEN` with values from your dashboard.
+
+## Basic Interface Tour
+
+Explore the core areas with these key sections.
+
+<Columns cols={3}>
+  <Card title="Spaces List" icon="layout" href="#spaces">
+    View and manage all your documentation spaces from the sidebar.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="#editor">
+    Write MDX docs with live preview, syntax highlighting, and version history.
+  </Card>
+  <Card title="File Manager" icon="file" href="#files">
+    Organize, search, and upload files. Supports drag-and-drop.
+  </Card>
+</Columns>
+
+## Next Steps
+
+You now have a working space. Dive deeper:
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and webhooks.
+  </Card>
+  <Card title="Advanced Editing" icon="code" href="/configuration">
+    Customize themes and integrate Git.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Congratulations! Your first space is ready. Share the public link or invite collaborators via the settings menu.
+</Callout>

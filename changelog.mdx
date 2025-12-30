@@ -1,0 +1,125 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and bug fixes in Ibragim Maltsagov to stay informed about new features.
+---
+
+## Stay Up to Date
+
+Ibragim Maltsagov releases updates regularly to enhance your documentation experience. You receive new features, performance improvements, and critical bug fixes. Review the changelog below to see what's new and plan your upgrades.
+
+<Callout kind="info">
+  Bookmark this page and check back weekly for the latest changes. Enable notifications in your dashboard at `https://dashboard.example.com/notifications` to stay informed automatically.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, allowing multiple users to edit simultaneously.
+- Introduced version history with diff viewer to compare changes across document revisions.
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching and full-text indexing for faster results.
+- Optimized page load times by `>30%` through improved caching and asset bundling.
+
+## Bug Fixes
+
+- Fixed markdown rendering issues with nested lists and code blocks.
+- Resolved authentication token refresh errors during long sessions.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated custom themes using your brand color `#3B82F6` for personalized documentation styling.
+- Added export options to PDF, HTML, and Markdown for easy sharing.
+
+## Bug Fixes
+
+- Corrected sidebar navigation collapse on mobile devices.
+- Patched cross-site scripting vulnerabilities in user-generated content.
+
+## Improvements
+
+- Streamlined onboarding with interactive quickstart tours.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core documentation management with folders, tags, and search.
+- Full MDX support for rich components like Steps, Tabs, and Cards.
+- API endpoints at `https://api.example.com/v1/docs` for programmatic access.
+
+## Breaking Changes
+
+- Updated authentication to use JWT tokens instead of session cookies.
+
+</Update>
+
+## Upcoming Features
+
+Stay tuned for these planned enhancements:
+
+<Columns cols={3}>
+  <Card title="AI Assistant" icon="zap" href="/docs/ai-assistant">
+    Generate documentation drafts automatically.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart" href="/docs/analytics">
+    Track document views and engagement metrics.
+  </Card>
+  <Card title="Webhook Integrations" icon="plug" href="/docs/webhooks">
+    Automate workflows with external services.
+  </Card>
+</Columns>
+
+## Upgrade Instructions
+
+Follow these steps to update Ibragim Maltsagov to the latest version.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export your documentation:
+
+````bash
+curl -H "Authorization: Bearer YOUR_API_KEY" \
+  https://api.example.com/v1/export?format=zip \
+  -o backup.zip
+````
+
+  </Step>
+  <Step title="Update Package" icon="download">
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm update ibragim-maltsagov --save
+````
+      </Tab>
+      <Tab title="yarn" icon="package">
+````bash
+yarn upgrade ibragim-maltsagov
+````
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Run `systemctl restart ibragim-maltsagov` or restart your Docker container.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Check the dashboard at `https://dashboard.example.com` for the new version badge.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, review [migration guides](/docs/migration) for v1.2.0 specifics if you encounter issues.
+</Callout>
